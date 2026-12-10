@@ -15,10 +15,21 @@ PUBLICAR ESTE REPOSITORIO EN GITHUB PAGES
 
 ACTUALIZAR DATOS
 Los dos scripts de conexión actualizan los tres HTML después de exportar sus CSV.
-También se puede ejecutar en la raíz del proyecto FHC:
+Para actualizar ambas fuentes y generar el sitio solo una vez, ejecutar en la
+raíz del proyecto FHC:
+conda run -n DesarrolloVisu python 2_Scripts/conexion_kobo.py --sin-actualizar-portal
+conda run -n DesarrolloVisu python 2_Scripts/conexion_kobo_peas_aap.py --sin-actualizar-portal
 conda run -n DesarrolloVisu python 2_Scripts/generar_portal_socios_ocha2.py
+Si ya existen los CSV, basta el tercer comando: no consulta la API de Kobo.
+Actividades se lee solo del CSV consolidado, que incluye Salud y OHCHR si se
+recibieron Excel; no se suman las copias auxiliares. Si falta PEAS/AAP, el
+portal indica que todavía no se exportó esa fuente.
 Después hay que subir los tres HTML actualizados (commit y push) para que GitHub
 Pages muestre la nueva exportación. La actualización local no hace push.
+Si Windows impide reemplazar los HTML sincronizados, el script avisa y genera
+una carpeta hermana FondoHumanitarioColombiaUNICEF_actualizado. Usar la ruta
+impresa o el ZIP correspondiente y copiar los tres HTML juntos al repositorio.
+`--salida-sitio` permite elegir explícitamente otra carpeta de salida.
 
 Las contraseñas están en contrasenas_socios_ocha2.csv, en la raíz del proyecto,
 FUERA de esta carpeta publicable. Conservarlas y compartir cada una únicamente
@@ -77,8 +88,14 @@ desagregaciones. conexion_kobo.py conserva el registro en la base general y
 exporta además la hoja Atenciones_no_nuevas y atenciones_no_nuevas_ocha2.csv.
 Estas cantidades son atenciones por visita: no se suman a personas nuevas ni
 al alcance único. La pestaña respeta filtros, alertas y el escenario elegido.
-PEAS/AAP muestra resultados agregados, sin división por entrada/salida y sin metas de muestra. No se
-publican respuestas individuales PEAS, datos del personal ni tokens de Kobo.
+PEAS/AAP separa los resultados históricos del instrumento por edades. Para
+6–17 y 18+ muestra encuestas, aciertos e ítems evaluables; no traslada los
+umbrales anteriores al instrumento nuevo. No hay división entrada/salida,
+metas de muestra, respuestas individuales, nombres del personal ni tokens.
+La cobertura de mensajes PEAS de WASH es un seguimiento operativo: cociente de
+personas alcanzadas y población objetivo reportada; no es alcance único.
+El acceso a canales PEAS de Paz y Democracia quedó fuera de Actividades para
+cálculo posterior; eventuales registros históricos no acumulan en el portal.
 Los registros sospechosos se resaltan: una coincidencia no confirma duplicidad.
 El escenario que cuenta una vez es preliminar; conserva visibles los registros.
 
