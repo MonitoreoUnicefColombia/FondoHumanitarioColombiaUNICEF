@@ -72,6 +72,11 @@ Publicar después los tres HTML. Las copias anteriores de un sitio estático
 no pueden revocarse remotamente; una contraseña antigua puede abrir una copia
 antigua. El portal no sustituye un sistema de usuarios con control en servidor.
 
+Al generar desde otro equipo, sincronizar los cuatro CSV originales de claves
+en la raíz del proyecto. El script se detiene si falta algún archivo o perfil.
+Para dar de alta un perfil nuevo de forma intencional, usar
+--crear-claves-faltantes y conservar el archivo actualizado en la raíz privada.
+
 METAS Y ALCANCE
 Las metas asignadas se leen de Metas por indicador.xlsx, por socio e indicador
 y municipio. No se distribuyen por mes. Personas únicas usa las filas R=Sí de
