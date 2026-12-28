@@ -2,6 +2,9 @@ PORTAL DE SOCIOS - FHC - Fondo Humanitario Colombiano
 
 index.html reconoce las contraseñas de acceso general, socios, supervisores por clúster y equipos
 PEAS y AAP. Abre automáticamente la vista del acceso, sin elegir un perfil.
+En los accesos General, de supervisión por área y de los equipos PEAS y AAP,
+el menú incluye «Abrir Power BI». El informe se abre en otra pestaña con los
+permisos de la cuenta en Power BI. El acceso de socio no incluye ese enlace.
 peas.html y aap.html conservan los enlaces existentes de los equipos; sus claves
 funcionan también en index.html. No necesitan servidor Python, npm ni una API.
 El acceso se abre con la contraseña del socio; los datos están cifrados dentro
